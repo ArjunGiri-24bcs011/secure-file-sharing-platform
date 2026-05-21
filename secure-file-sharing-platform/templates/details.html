@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row animate-fade-in mt-3">
+    <div class="col-md-8 mx-auto">
+        <div class="glass-card p-4">
+            <h3 class="mb-4 text-primary"><i class="bi bi-file-earmark-text"></i> File Details</h3>
+            
+            <table class="table table-dark table-borderless">
+                <tbody>
+                    <tr>
+                        <th style="width: 30%">Filename:</th>
+                        <td>{{ file.original_filename }}</td>
+                    </tr>
+                    <tr>
+                        <th>Size:</th>
+                        <td>{{ (file.file_size / 1024 / 1024)|round(2) }} MB</td>
+                    </tr>
+                    <tr>
+                        <th>Uploaded:</th>
+                        <td>{{ file.upload_time.strftime('%Y-%m-%d %H:%M:%S UTC') }}</td>
+                    </tr>
+                    <tr>
+                        <th>Status:</th>
+                        <td><span class="badge bg-success"><i class="bi bi-lock-fill"></i> AES-256 Encrypted</span></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <hr class="border-secondary my-4">
+
+            <div class="share-section">
+                <h4 class="mb-3">Sharing Center</h4>
+                {% if file.share_token %}
+                    <div class="alert bg-dark border-primary text-light">
+                        <p class="mb-1 fw-bold text-success"><i class="bi bi-check-circle"></i> Active Share Link</p>
+                        <div class="input-group mb-2">
+                            <input type="text" class="form-control bg-transparent text-light border-secondary" id="shareUrl" value="{{ url_for('shared_download', token=file.share_token, _external=True) }}" readonly>
+                            <button class="btn btn-outline-primary" type="button" onclick="copyUrl()"><i class="bi bi-clipboard"></i> Copy</button>
+                        </div>
+                        <ul class="list-unstyled small text-muted mb-0">
+                            <li><i class="bi bi-clock-history"></i> Expires: {{ file.expiry_time.strftime('%Y-%m-%d %H:%M:%S UTC') if file.expiry_time else 'Never' }}</li>
+                            <li><i class="bi bi-shield-lock"></i> Password Protected: {% if file.password_protected %}<span class="text-danger">Yes</span>{% else %}No{% endif %}</li>
+                        </ul>
+                    </div>
+                {% else %}
+                    <p class="text-muted">This file is currently private. You can generate a secure share link to allow others to safely download it.</p>
+                {% endif %}
+                
+                <div class="d-flex gap-2 mt-4 mt-md-0 justify-content-start">
+                    <a href="{{ url_for('share', file_id=file.id) }}" class="btn btn-primary rounded-pill"><i class="bi bi-share"></i> {% if file.share_token %}Update Link Settings{% else %}Create Share Link{% endif %}</a>
+                    
+                    <form action="{{ url_for('delete_file', file_id=file.id) }}" method="POST" onsubmit="return confirm('Are you sure you want to delete this file permanently?');">
+                        <button type="submit" class="btn btn-outline-danger rounded-pill"><i class="bi bi-trash"></i> Delete File</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function copyUrl() {
+    var copyText = document.getElementById("shareUrl");
+    copyText.select();
+    copyText.setSelectionRange(0, 99999);
+    navigator.clipboard.writeText(copyText.value);
+    alert("Copied link to clipboard!");
+}
+</script>
+{% endblock %}

@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center animate-fade-in mt-4">
+    <div class="col-md-6">
+        <div class="glass-card p-5">
+            <h3 class="mb-4 fw-bold">Configure Share Link</h3>
+            <p class="text-muted mb-4">Generate a time-limited, encrypted access link for "{{ file.original_filename }}".</p>
+            
+            <form method="POST">
+                {{ form.hidden_tag() }}
+                <div class="mb-4">
+                    {{ form.expiration.label(class="form-label text-light fw-bold") }}
+                    {{ form.expiration(class="form-select bg-dark text-light border-secondary") }}
+                    {% for error in form.expiration.errors %}
+                        <span class="text-danger small">{{ error }}</span>
+                    {% endfor %}
+                </div>
+                
+                <div class="form-check form-switch mb-3">
+                    {{ form.use_password(class="form-check-input", role="switch", id="flexSwitchCheckDefault") }}
+                    {{ form.use_password.label(class="form-check-label text-light fw-bold", for="flexSwitchCheckDefault") }}
+                </div>
+                
+                <div class="mb-4" id="passwordField" style="display:none;">
+                    {{ form.password.label(class="form-label text-muted") }}
+                    {{ form.password(class="form-control bg-dark text-light border-secondary", placeholder="Type a strong password") }}
+                    {% for error in form.password.errors %}
+                        <span class="text-danger small">{{ error }}</span>
+                    {% endfor %}
+                </div>
+
+                <div class="d-flex gap-2">
+                    {{ form.submit(class="btn btn-primary rounded-pill py-2 px-4 fw-bold flex-grow-1") }}
+                    <a href="{{ url_for('details', file_id=file.id) }}" class="btn btn-outline-light rounded-pill py-2 px-4">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        const switchBtn = document.getElementById("flexSwitchCheckDefault");
+        const pwField = document.getElementById("passwordField");
+        
+        function togglePwField() {
+            if(switchBtn.checked) {
+                pwField.style.display = "block";
+            } else {
+                pwField.style.display = "none";
+            }
+        }
+        
+        switchBtn.addEventListener("change", togglePwField);
+        togglePwField();
+    });
+</script>
+{% endblock %}

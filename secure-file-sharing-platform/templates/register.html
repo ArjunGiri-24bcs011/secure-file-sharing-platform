@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center animate-fade-in mt-5">
+    <div class="col-md-5">
+        <div class="glass-card p-5">
+            <h2 class="text-center mb-4 fw-bold">Create Account</h2>
+            <form method="POST">
+                {{ form.hidden_tag() }}
+                <div class="mb-3">
+                    {{ form.username.label(class="form-label text-muted") }}
+                    {{ form.username(class="form-control rounded-pill px-4", placeholder="Choose a username") }}
+                    {% for error in form.username.errors %}
+                        <span class="text-danger small">{{ error }}</span>
+                    {% endfor %}
+                </div>
+                <div class="mb-3">
+                    {{ form.email.label(class="form-label text-muted") }}
+                    {{ form.email(class="form-control rounded-pill px-4", placeholder="name@example.com") }}
+                    {% for error in form.email.errors %}
+                        <span class="text-danger small">{{ error }}</span>
+                    {% endfor %}
+                </div>
+                <div class="mb-3">
+                    {{ form.password.label(class="form-label text-muted") }}
+                    {{ form.password(class="form-control rounded-pill px-4", placeholder="Create a password") }}
+                    {% for error in form.password.errors %}
+                        <span class="text-danger small">{{ error }}</span>
+                    {% endfor %}
+                </div>
+                <div class="mb-4">
+                    {{ form.confirm_password.label(class="form-label text-muted") }}
+                    {{ form.confirm_password(class="form-control rounded-pill px-4", placeholder="Confirm password") }}
+                    {% for error in form.confirm_password.errors %}
+                        <span class="text-danger small">{{ error }}</span>
+                    {% endfor %}
+                </div>
+                <div class="d-grid gap-2">
+                    {{ form.submit(class="btn btn-primary rounded-pill py-2 fw-bold") }}
+                </div>
+            </form>
+            <div class="text-center mt-4">
+                <p class="text-muted small">Already have an account? <a href="{{ url_for('login') }}" class="text-primary text-decoration-none">Login here</a></p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

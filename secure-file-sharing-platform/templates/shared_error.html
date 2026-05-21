@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center animate-fade-in mt-5">
+    <div class="col-md-6 text-center">
+        <i class="bi bi-exclamation-octagon display-1 text-danger mb-3"></i>
+        <h2 class="mb-3 text-light fw-bold">{{ message }}</h2>
+        <p class="text-muted lead mb-4">The secure share link you clicked is no longer valid. It may have expired or been deleted by the owner.</p>
+        <a href="{{ url_for('home') }}" class="btn btn-outline-light rounded-pill px-4 py-2">Return to Home</a>
+    </div>
+</div>
+{% endblock %}
